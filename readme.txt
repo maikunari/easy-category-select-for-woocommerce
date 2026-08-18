@@ -1,45 +1,54 @@
-=== WooCommerce Easy Category Select ===
+=== Easy Category Select for WooCommerce ===
 Contributors: maikunari
-Tags: woocommerce, categories, search, product, meta box
+Tags: woocommerce, product categories, category search, admin, products
 Requires at least: 5.0
 Tested up to: 6.0
+Requires PHP: 7.2
 Stable tag: 1.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a search box to the WooCommerce Product Categories meta box for easier category selection.
+Adds a search box to the WooCommerce product categories meta box so you can find categories quickly.
 
 == Description ==
 
-WooCommerce Easy Category Select is a simple plugin that enhances the WooCommerce Product Categories meta box on the product edit page by adding a search box at the top. This allows users to quickly filter categories as they type and displays the selected category's position in the category tree (e.g., "Parent > Child > Grandchild").
+Easy Category Select for WooCommerce adds a search box to the Product Categories meta box on the product edit screen.
 
-This plugin is particularly useful for stores with a large number of product categories, making it easier to find and select the right category without scrolling through a long list.
+Type in the box to filter the category list as you go. When you check a category, the plugin shows that category's place in the tree (for example, "Parent > Child > Grandchild").
 
-Source code and more information can be found on the [GitHub repository](https://github.com/maikunari/woocommerce-easy-category-select).
+This is useful on stores with a large number of product categories, where scrolling the full list is slow.
+
+The plugin only loads on the product edit screen. It does not add settings or store any options.
+
+Source code is on [GitHub](https://github.com/maikunari/woocommerce-easy-category-select).
 
 == Installation ==
 
-1. Upload the `woocommerce-easy-category-select` folder to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Edit a product in the WordPress admin area to see the search box in the Product Categories meta box.
+1. Upload the `easy-category-select-for-woocommerce` folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the Plugins menu in WordPress.
+3. Edit a product in the WordPress admin to use the search box in the Product Categories meta box.
 
 == Frequently Asked Questions ==
 
 = Does this plugin work with all versions of WooCommerce? =
 
-This plugin has been tested with WooCommerce versions 5.0 and above. It should work with most recent versions, but compatibility with older versions is not guaranteed.
+It requires WooCommerce and uses the standard product categories meta box (`product_cat`). It should work with current WooCommerce versions that still use that meta box.
 
 = Can I customize the appearance of the search box? =
 
-Yes, you can customize the styling by adding your own CSS to your theme or child theme to override the default inline styles.
+The search box uses inline styles. You can override them with CSS in your theme or an admin stylesheet.
 
+= Does this plugin save any settings? =
+
+No. There is no settings page and nothing is written to the database.
+
+== Screenshots ==
+
+No screenshots are included in this release.
 
 == Changelog ==
 
 = 1.0 =
 * Initial release.
-
-== Upgrade Notice ==
-
-= 1.0 =
-Initial release of WooCommerce Easy Category Select. No upgrades available yet. 
+* Adds a search/filter box to the WooCommerce product categories meta box.
+* Shows the selected category's path in the category tree.
