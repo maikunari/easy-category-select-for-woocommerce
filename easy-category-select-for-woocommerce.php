@@ -4,14 +4,16 @@
  * Plugin URI: https://github.com/maikunari/woocommerce-easy-category-select
  * Description: Adds a search box to the WooCommerce product categories meta box for easier category selection.
  * Version: 1.0
- * Author: Maikunari
- * Author URI: https://github.com/maikunari
- * License: GPLv2 or later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Author: Mike Sewell
+ * Author URI: https://sonicpixel.io
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: easy-category-select-for-woocommerce
- * Requires at least: 5.0
- * Requires PHP: 7.2
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
  * Requires Plugins: woocommerce
+ * WC requires at least: 7.0
+ * WC tested up to:   11.0.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

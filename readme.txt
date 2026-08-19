@@ -1,9 +1,9 @@
 === Easy Category Select for WooCommerce ===
 Contributors: maikunari
 Tags: woocommerce, product categories, category search, admin, products
-Requires at least: 5.0
-Tested up to: 6.0
-Requires PHP: 7.2
+Requires at least: 6.0
+Tested up to: 7.0.4
+Requires PHP: 7.4
 Stable tag: 1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -44,7 +44,7 @@ No. There is no settings page and nothing is written to the database.
 
 == Screenshots ==
 
-No screenshots are included in this release.
+1. The Product categories meta box on the product edit screen, with the search field filtering a long category list.
 
 == Changelog ==
 
