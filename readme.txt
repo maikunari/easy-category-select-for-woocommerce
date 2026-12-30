@@ -2,7 +2,7 @@
 Contributors: maikunari
 Tags: woocommerce, product categories, category search, admin, products
 Requires at least: 6.0
-Tested up to: 7.0.4
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0
 License: GPLv2 or later
@@ -20,7 +20,7 @@ This is useful on stores with a large number of product categories, where scroll
 
 The plugin only loads on the product edit screen. It does not add settings or store any options.
 
-Source code is on [GitHub](https://github.com/maikunari/woocommerce-easy-category-select).
+Source code is on [GitHub](https://github.com/maikunari/easy-category-select-for-woocommerce).
 
 == Installation ==
 
