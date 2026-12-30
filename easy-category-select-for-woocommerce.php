@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Easy Category Select for WooCommerce
- * Plugin URI: https://github.com/maikunari/woocommerce-easy-category-select
+ * Plugin URI: https://github.com/maikunari/easy-category-select-for-woocommerce
  * Description: Adds a search box to the WooCommerce product categories meta box for easier category selection.
  * Version: 1.0
  * Author: Sonic Pixel
@@ -13,12 +13,21 @@
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 7.0
- * WC tested up to:   11.0.1
+ * WC tested up to:   11.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
 
 add_action( 'admin_footer', 'easy_category_select_for_woocommerce_add_search_box' );
 
@@ -59,14 +68,12 @@ function easy_category_select_for_woocommerce_add_search_box() {
 		}
 	}
 
-	$search_placeholder = esc_attr__( 'Search categories...', 'easy-category-select-for-woocommerce' );
-	$path_label         = esc_js( __( 'Path:', 'easy-category-select-for-woocommerce' ) );
 	?>
 	<script>
 		jQuery(document).ready(function($) {
 			// Add search box at the top of the 'All categories' tab content panel so it shows only when this tab is active
 			var searchBox = '<div style="margin-bottom: 10px; margin-top: 10px; position: sticky; top: 0; background: #fff; z-index: 10; padding: 5px 0; border-bottom: 1px solid #ddd;">' +
-				'<input type="text" id="product_cat_search" placeholder="<?php echo $search_placeholder; ?>" style="width: 100%; padding: 5px;" />' +
+				'<input type="text" id="product_cat_search" placeholder="<?php echo esc_js( esc_attr__( 'Search categories...', 'easy-category-select-for-woocommerce' ) ); ?>" style="width: 100%; padding: 5px;" />' +
 				'<div id="category_path" style="margin-top: 5px; font-style: italic; color: #555;"></div>' +
 			'</div>';
 			var $target = $('#product_cat-all');
@@ -104,7 +111,7 @@ function easy_category_select_for_woocommerce_add_search_box() {
 			$('#product_catchecklist input[type="checkbox"]').on('change', function() {
 				var catId = $(this).val();
 				if ($(this).is(':checked') && categoryPaths[catId]) {
-					$('#category_path').text('<?php echo $path_label; ?> ' + categoryPaths[catId]);
+					$('#category_path').text('<?php echo esc_js( __( 'Path:', 'easy-category-select-for-woocommerce' ) ); ?> ' + categoryPaths[catId]);
 				} else {
 					$('#category_path').text('');
 				}
